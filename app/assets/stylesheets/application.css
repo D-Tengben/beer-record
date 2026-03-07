@@ -1,0 +1,201 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+/* アプリ全体のフォントや背景を少し整える */
+body {
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+  background-color: #fdfaf2; /* 少しビールっぽい薄いクリーム色 */
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ビールのカード風デザイン */
+.beer-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  padding: 15px;
+  margin-bottom: 20px;
+  border-left: 5px solid #f39c12; /* オレンジ色のアクセント */
+}
+
+/* ボタンをかっこよくする */
+a {
+  color: #e67e22;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+
+/* 1項目（ラベル＋スライダー＋数字）の塊 */
+.slider-field {
+  display: flex;
+  flex-direction: column; /* 縦に並べる（ラベルが上、スライダーが下） */
+  margin-bottom: 20px;    /* 項目間の余白 */
+  width: 100%;
+}
+
+/* 項目名（苦味、甘味など） */
+.slider-label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+/* スライダーと数字を横に並べる枠 */
+.slider-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* スライダーと数字の間の溝 */
+}
+
+/* スライダー自体の長さ調整 */
+.range-slider {
+  flex: 1; /* 親の幅いっぱいに広がる */
+  height: 10px;
+  accent-color: #f39c12; /* オレンジ色 */
+  cursor: pointer;
+}
+
+/* 数字のデザイン */
+.range-value {
+  font-weight: bold;
+  color: #f39c12;
+  font-size: 1.2rem;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* セクション全体に左右の余白を作る */
+.form-section {
+  padding: 15px;
+  background: #fff;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+/* 味わい評価セクションのレイアウト */
+.slider-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+  /* 横幅を少し絞る（デザイン案の右側に合わせるイメージ） */
+  margin-left: auto;
+  width: 90%; 
+}
+
+/* ラベルを左寄せにする */
+.slider-label {
+  font-weight: bold;
+  margin-bottom: 4px;
+  font-size: 0.85rem;
+  color: #333;
+}
+
+/* スライダーと数値の横並びを調整 */
+.slider-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* スライダーの長さを最大値で制限する */
+.range-slider {
+  flex: 1;
+  max-width: 200px; /* ここで長さを固定します！お好みで調整してください */
+  height: 6px;
+  accent-color: #f39c12;
+  cursor: pointer;
+}
+
+/* 数値表示を少し強調 */
+.range-value {
+  font-weight: bold;
+  color: #f39c12;
+  font-size: 1rem;
+  width: 15px;
+}
+
+/* ラジオボタン（◯）を画面から隠す */
+.star-radio {
+  display: none;
+}
+
+/* 星の並びを制御 */
+.star-group {
+  display: flex;
+  flex-direction: row-reverse; /* 右から左に並べる（重要：左から順に光らせるため） */
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+/* 通常の星のデザイン */
+.star-label {
+  font-size: 30px;
+  color: #ccc; /* 選択されていない時はグレー */
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+/* ホバーした時、またはチェックされた星とそれより左側の星をオレンジ色にする */
+.star-radio:checked ~ .star-label,
+.star-label:hover,
+.star-label:hover ~ .star-label {
+  color: #f39c12; /* ビールらしいオレンジ色 */
+}
+
+.beer-log-detail {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #fdfaf5;
+}
+
+.main-photo {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.detail-section {
+  background: white;
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #eee;
+}
+
+.stars {
+  color: #f39c12;
+  font-size: 1.2rem;
+}
+
+.status-table {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.status-table td {
+  padding: 5px 0;
+  border-bottom: 1px solid #f9f9f9;
+}
+
+.tag {
+  display: inline-block;
+  background: #eee;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  margin-right: 5px;
+}

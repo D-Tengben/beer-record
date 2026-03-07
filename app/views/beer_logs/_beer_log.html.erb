@@ -1,0 +1,42 @@
+<div id="<%= dom_id beer_log %>" class="beer-card" style="border: 1px solid #ddd; padding: 15px; border-radius: 10px; margin-bottom: 15px; background: #fff;">
+
+  <%# 1. 写真（もしあれば表示） %>
+  <% if beer_log.image.attached? %>
+    <div style="margin-bottom: 10px;">
+      <%= image_tag beer_log.image, style: "width: 100%; max-width: 200px; border-radius: 5px;" %>
+    </div>
+  <% end %>
+
+  <%# 2. 銘柄名と日時 %>
+  <div style="margin-bottom: 8px;">
+    <strong style="font-size: 1.2rem;"><%= beer_log.brand_name.presence || beer_log.name || "銘柄名未入力" %></strong>
+    <div style="font-size: 0.8rem; color: #666;">
+      📅 <%= beer_log.drunk_at&.strftime("%Y年%m%d日 %H:%M") %>
+    </div>
+  </div>
+
+  <%# 3. 場所（自作メソッド location_type_text を使用） %>
+  <div style="margin-bottom: 8px; font-size: 0.9rem;">
+    📍 <strong>場所:</strong> 
+    <%= beer_log.location_type_text %>
+    <%= "（#{beer_log.shop_name}）" if beer_log.shop_name.present? %>
+  </div>
+
+  <%# 4. 総合満足度（星表示） %>
+  <div style="margin-bottom: 8px;">
+    <strong>評価:</strong>
+    <span style="color: #f39c12;">
+      <%= "★" * (beer_log.rating || 0) %><%= "☆" * (5 - (beer_log.rating || 0)) %>
+    </span>
+  </div>
+
+  <%# 5. 味わい（苦味・甘味など）の簡易表示 %>
+  <div style="font-size: 0.85rem; color: #555; display: flex; gap: 10px; flex-wrap: wrap;">
+    <span>苦:<%= beer_log.bitterness || "-" %></span>
+    <span>甘:<%= beer_log.sweetness || "-" %></span>
+    <span>酸:<%= beer_log.acidity || "-" %></span>
+    <span>コク:<%= beer_log.body || "-" %></span>
+    <span>香:<%= beer_log.aroma || "-" %></span>
+  </div>
+
+</div>

@@ -1,0 +1,12 @@
+<% content_for :title, "Editing beer log" %>
+
+<h1>Editing beer log</h1>
+
+<%= render "form", beer_log: @beer_log %>
+
+<br>
+
+<div>
+  <%= link_to "Show this beer log", @beer_log %> |
+  <%= link_to "Back to beer logs", beer_logs_path %>
+</div>

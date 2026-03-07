@@ -1,0 +1,10 @@
+<h1>ビールを記録する</h1>
+
+<%# 入力用の部品（_form.html.erb）を呼び出す %>
+<%= render "form", beer_log: @beer_log %>
+
+<br>
+
+<div>
+  <%= link_to "一覧に戻る", beer_logs_path %>
+</div>

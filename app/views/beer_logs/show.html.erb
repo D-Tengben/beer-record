@@ -1,0 +1,38 @@
+<p style="color: green"><%= notice %></p>
+
+<div class="beer-log-detail">
+  <%# 1. 写真の表示 %>
+  <div class="detail-photo" style="margin-bottom: 20px;">
+    <% if @beer_log.image.attached? %>
+      <%= image_tag @beer_log.image, style: "width: 100%; max-width: 400px; border-radius: 10px;" %>
+    <% end %>
+  </div>
+
+  <%# 2. 基本情報 %>
+  <div class="detail-info">
+    <h2><%= @beer_log.brand_name.presence || "銘柄名未入力" %></h2>
+    <p>📅 日時：<%= @beer_log.drunk_at&.strftime("%Y/%m/%d %H:%M") %></p>
+    <%# ここで新しいメソッドを使います %>
+    <p>📍 場所：<%= @beer_log.location_type_text %> <%= "（#{@beer_log.shop_name}）" if @beer_log.shop_name.present? %></p>
+  </div>
+
+  <%# 3. 味わい評価（簡易表示） %>
+  <div class="detail-rating" style="margin-top: 20px;">
+    <p>総合満足度: <%= "★" * (@beer_log.rating || 0) %><%= "☆" * (5 - (@beer_log.rating || 0)) %></p>
+    <ul>
+      <li>苦味: <%= @beer_log.bitterness %></li>
+      <li>甘味: <%= @beer_log.sweetness %></li>
+      <li>酸味: <%= @beer_log.acidity %></li>
+      <li>コク: <%= @beer_log.body %></li>
+      <li>香り: <%= @beer_log.aroma %></li>
+    </ul>
+  </div>
+</div>
+
+<hr>
+
+<div>
+  <%= link_to "Edit this beer log", edit_beer_log_path(@beer_log) %> |
+  <%= link_to "Back to beer logs", beer_logs_path %>
+  <%= button_to "Destroy this beer log", @beer_log, method: :delete, data: { confirm: "本当に削除しますか？" } %>
+</div>

@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  drunk_at: 2026-02-17 07:03:03
+  name: MyString
+  amount: 1
+  place: MyString
+  rating: 1
+  comment: MyText
+  companion: MyString
+
+two:
+  drunk_at: 2026-02-17 07:03:03
+  name: MyString
+  amount: 1
+  place: MyString
+  rating: 1
+  comment: MyText
+  companion: MyString

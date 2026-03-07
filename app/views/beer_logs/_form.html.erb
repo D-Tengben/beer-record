@@ -1,0 +1,86 @@
+<%= form_with(model: beer_log, class: "beer-form") do |f| %>
+
+  <section class="form-section">
+    <h3>1. 基本情報</h3>
+    <div class="photo-upload">
+      <%= f.label :image, class: "upload-label" do %>
+        <i class="camera-icon">📷</i>
+        <span>写真を追加</span>
+      <% end %>
+      <%= f.file_field :image, accept: "image/*", style: "display:none;" %>
+    </div>
+
+    <div class="field">
+      <%= f.text_field :brand_name, placeholder: "銘柄名を入力", class: "search-input" %>
+    </div>
+
+    <div class="field">
+      <%= f.label :drunk_at, "日時：" %>
+      <%= f.datetime_field :drunk_at, value: Time.current.strftime('%Y-%m-%dT%H:%M') %>
+    </div>
+
+    <div class="field">
+      <%= f.label :location_type, "飲んだ場所：" %>
+      <div class="location-buttons">
+        <label><%= f.radio_button :location_type, :home %> 宅飲み</label>
+        <label><%= f.radio_button :location_type, :restaurant %> 飲食店</label>
+        <label><%= f.radio_button :location_type, :other %> その他</label>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="form-section">
+    <h3>2. 味わい評価</h3>
+    <% %w[苦味 甘味 酸味 コク 香り].zip([:bitterness, :sweetness, :acidity, :body, :aroma]).each do |label, column| %>
+      <div class="slider-field">
+        <%# 1. ラベル（苦味など）を独立させる %>
+        <label class="slider-label"><%= label %></label>
+        
+        <div class="slider-controls">
+          <%# 2. スライダー本体 %>
+          <%= f.range_field column, min: 1, max: 5, step: 1, class: "range-slider" %>
+          <%# 3. 数値表示 %>
+          <span class="range-value"><%= f.object.send(column) || 3 %></span>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="field">
+      <label class="slider-label">総合満足度</label>
+      <div class="star-rating-container">
+        <div class="star-group">
+          <% 5.downto(1) do |i| %>
+            <%# IDをユニークにするために star1〜star5 とします %>
+            <%= f.radio_button :rating, i, id: "star#{i}", class: "star-radio" %>
+            <label for="star<%= i %>" class="star-label">★</label>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <h3>3. 詳細情報</h3>
+    <div class="field">
+      <label>ペアリング</label>
+      <div class="tag-selector">
+        <% %w[肉料理 魚料理 スナック].each do |tag| %>
+          <label class="tag-btn">
+            <%= check_box_tag "beer_log[pairing][]", tag %>
+            <span><%= tag %></span>
+          </label>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="field">
+      <%= f.text_area :comment, placeholder: "味の感想や思い出を自由に記入", rows: 4 %>
+    </div>
+  </section>
+
+  <div class="action-bar">
+    <%= f.submit "記録を登録する", class: "submit-btn" %>
+  </div>
+
+<% end %>
